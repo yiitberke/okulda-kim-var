@@ -267,16 +267,26 @@ function kontrolEt() {
   const bulunanlar = program.filter(p => p.gun === bugun && p.saat === saat);
 
   if(bulunanlar.length === 0){
-    document.getElementById("sonuc").innerHTML = "Şu an okulda kimse görünmüyor.";
-  } else {
-    let liste = "<b>Şu an okulda olanlar:</b><br><br>";
-    bulunanlar.forEach(k => {
-      liste += k.isim + " → " + k.ders + "<br>";
-    });
-    document.getElementById("sonuc").innerHTML = liste;
+  document.getElementById("sonuc").innerHTML =
+  "<b>Şu an okulda 0 kişi var.</b><br><br>Kimse görünmüyor.";
+} else {
+
+  let liste = "<b>Şu an okulda " + bulunanlar.length + " kişi var.</b><br><br>";
+
+  bulunanlar.forEach(k => {
+    liste += k.isim + " → " + k.ders + "<br>";
+  });
+
+  document.getElementById("sonuc").innerHTML = liste;
+
   }
 }
 </script>
 
+<footer style="margin-top:60px; color:gray; font-size:14px;">
+Bu site Yiğit Berke Arıkan © tarafından karışıklık gidermek için hazırlanmıştır.
+</footer>
+  
 </body>
+
 </html>
